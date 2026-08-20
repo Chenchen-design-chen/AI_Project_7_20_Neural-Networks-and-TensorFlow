@@ -1,0 +1,188 @@
+Q：老师，最近在微调qwen中医模型，2万条sft数据，用4B还是8B更合适
+先尝试4B
+
+
+Q：老师，计划在过年后三四月份找几个原型客户，开发智能客服或者工厂的ai应用系统，有方案或案例呀？年前准备找客户先沟通沟通哈
+qwen-agent，
+files = [' .... ']
+
+Q：老师，对于spec-kit可以说下吗，最近公司有在看自动化开发到运维这一套
+vibe coding
+spec-kit
+
+需求说明1 => 和AI交互，完善需求细节2（把整体流程描述出来即可）
+=> vibe coding (AI编程，通过自然语言，对话式的方式，将需求告诉AI编程工具，cursor, trae, lingma）
+=> 写一些测试用例，做一些测试
+=> 整理需求的文档3
+=> 人去check
+
+https://aistudio.baidu.com/index
+[0.31682708 0.69627909]
+
+向前传播的目的： 使用当前的神经网络参数，得到 output y'
+Loss = （y' - y）^ 2 非常大
+
+2*（y'-y）
+
+input (x) => 黑盒子 Model => output(y)
+
+SFT 监督学习，人给标注
+====
+二手车价格预测：x1, x2, x3, ..., x20
+y 价格
+样本 15万
+====
+Model 
+Step1，定义网络结构（指定输入层、隐藏层、输出层的大小）
+Step2，初始化模型参数
+Step3，循环操作： 500次
+3.1 执行前向传播
+3.2 计算损失函数
+3.3 执行后向传播
+3.4 权值更新
+
+input, output 样本标注
+model结构(几层神经网络，每层有多少神经元）
+
+model参数的学习 => 找到一个适合的weight，更快的更好的找到这个model weight
+ 0.04741   0.00  11.930  0  0.5730  6.0300  80.80  2.5050   1  273.0  21.00 396.90   7.88 
+
+input => hidden layer =>output
+input 和 hidden layer之间的w1
+hidden layer 和 output之间的w2
+
+
+
+Q：这参数搞好了 怎么使用呢
+model 保存
+下次不需要训练了，直接加载现成的model
+给它一个要预测的任务 (x1, x2, ..., x13) => y
+
+Q：训练的模型放在哪里了？能否再
+举个例子怎么用它
+
+@tensorflow_boston.py 帮我保存模型，然后写一个新的 .py 加载这个model，使用数据集里面的任意一个数据进行预测，输出结果
+
+使用的样本索引: 0
+输入特征（原始）: [6.320e-03 1.800e+01 2.310e+00 0.000e+00 5.380e-01 6.575e+00 6.520e+01
+ 4.090e+00 1.000e+00 2.960e+02 1.530e+01 3.969e+02 4.980e+00]
+真实房价: 24.0
+预测房价: 30.916212
+
+
+
+Q：隐藏特征都是一些计算数据
+融合特征
+
+
+Q：参数就是权重吗？
+是的
+
+不是单独的
+
+
+Q：层数是个什么概念？能举实际例子吗
+网络结构，层数越多越复杂
+
+
+数据特征是隐含在数据中的，与模型没有直接关系，越复杂的模型，就能拟合越复杂的情况
+
+
+Q：老师说的神经元数量是输入神经元数量吗
+761B 参数 weight， 神经网络中的神经元的链接方式
+
+
+Q：参数是指权重的个数还是特征个数
+weight
+
+
+大模型有千亿万亿的神经元
+
+
+Q：能用神经网络来解非凸的优化问题吗？
+input, output 
+
+
+input, output, model
+x1, x2, ..., x31 => y (price) 15万条训练集
+model （2层， 128=>64）
+
+input (31) => h1(128) => h2(64) => output (1)
+
+used_car_testB_20200313.csv 5万测试集
+input (31) => h1(128) => h2(64) => y' 提交结果
+
+https://tianchi.aliyun.com/competition/entrance/231784/introduction
+
+1、读取 used_car_train_20200313.csv 前5行数据，显示全部列
+2、
+我要做二手车价格预测，使用神经网络 tensorflow，搭建一个二层的神经网络，神经元的数量分别为 128 和 64
+训练这个神经网络，使用 10%验证集进行验证，通过MAE进行验证，使用早停法，可以learning_rate稍微小一些，训练轮数大一些
+
+3、针对这个神经网络，使用测试集进行预测，输出结果保存到 .csv 表头是 SaleID, price
+
+Q：什么叫全连接的神经网络？
+上一层的所有神经元 和 下一层的所有神经元，两两之间都有边
+
+
+Q：定义几层靠经验
+2-4层，越复杂的问题，层数越多
+
+
+Q：微调是在这里直接修改参数还是使用
+上节课学的方法做
+tensorflow的fit 和 predict 自定义网络结构
+huggingface 社区，里面有一些现成的神经网络，可以load 下载
+
+
+
+Q：天池上面可以跑代码吗，本地电脑配置比较差
+https://tianchi.aliyun.com/lab/home?notebookLabId=973134&notebookId=1055185
+
+
+Q：确实需要分析下数据，不过如果只有误差的要求，没有其它限制，把模型做大就能提升预测精度
+
+
+Q：基于刚才老师写的代码微调，是调哪些东西？？
+input, output
+    model = tf.keras.Sequential([
+        tf.keras.layers.Input(shape=(n_features,)),
+        tf.keras.layers.Dense(128, activation='relu'),
+        tf.keras.layers.Dense(64, activation='relu'),
+        tf.keras.layers.Dense(1)
+    ])
+    model.compile(
+       optimizer=tf.keras.optimizers.Adam(learning_rate=LEARNING_RATE),
+        loss='mae',
+        metrics=['mae']
+    )
+
+
+Q：老师，如果第一次的效果不好，再调的话具体优先调什么？后调什么呢？
+1）特征工程
+
+
+
+Q：过拟合 就是 比如学车，一直在这个科目三路线上跑，跑的太多了只会在 科目三的路线开车 ，其他路线不行
+
+
+Q：我只说干货：神经网络是不是只能用于决策性预测，还有别的用法吗？
+数据决策AI => 自定义神经网络，结构相对简单，输出结果比较稳定
+生成式AI => AI大模型（基于神经网络，transorformer）
+
+
+
+
+过拟合，就是背答案了，但不会解其它题目
+
+
+
+
+
+
+
+
+
+
+
+
